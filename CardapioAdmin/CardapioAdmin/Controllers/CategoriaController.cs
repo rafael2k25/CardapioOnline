@@ -6,9 +6,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using CardapioAdmin.Models;
+using CardapioAdmin.Security;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CardapioAdmin.Controllers
 {
+    [Authorize(Policy = AdminPolicies.SystemAdministration)]
     public class CategoriaController : Controller
     {
         private readonly CardapioBebidasContext _context;

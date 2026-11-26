@@ -6,10 +6,6 @@ namespace CardapioAdmin.Models;
 
 public partial class CardapioBebidasContext : DbContext
 {
-    public CardapioBebidasContext()
-    {
-    }
-
     public CardapioBebidasContext(DbContextOptions<CardapioBebidasContext> options)
         : base(options)
     {
@@ -18,10 +14,6 @@ public partial class CardapioBebidasContext : DbContext
     public virtual DbSet<Categoria> Categorias { get; set; }
 
     public virtual DbSet<Produto> Produtos { get; set; }
-
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Server=PC03LAB2788\\SENAI;Database=CardapioBebidas; user id=sa;password=senai.123; TrustServerCertificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

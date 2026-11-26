@@ -1,10 +1,13 @@
 using CardapioAdmin.Models;
+using CardapioAdmin.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 
 namespace CardapioAdmin.Controllers
 {
+    [Authorize(Policy = AdminPolicies.SystemAdministration)]
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
@@ -73,6 +76,7 @@ namespace CardapioAdmin.Controllers
             Duration = 0,
             Location = ResponseCacheLocation.None,
             NoStore = true)]
+        [AllowAnonymous]
         public IActionResult Error()
         {
             return View(new ErrorViewModel
